@@ -12,12 +12,18 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request cancels the run it replaces; a run on main that has started always finishes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   selftest:
     strategy:
       matrix:
         python: ["3.9", "3.12"]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15 # a hung job stops here, not at the six-hour default
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -44,6 +50,7 @@ jobs:
     # Deterministic half of docs/demo/README.md: fetch CardDemo at the pinned commit, scan, slice, map, then linkify /
     # trace / rtm sync / rtm summary / index on the committed documents. Fails on any drift or docver.py validate error.
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0

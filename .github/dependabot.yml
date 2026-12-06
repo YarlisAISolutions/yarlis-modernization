@@ -1,0 +1,20 @@
+# Dependabot: security fixes and monthly version bumps (fewer CI runs). Actions are pinned to
+# commit SHAs; Dependabot keeps the SHA and its `# vN` comment current.
+# Only GitHub Actions is listed: the CLI has no npm dependencies and the scripts use the
+# Python standard library, so there is nothing else to update.
+version: 2
+# Every version update below lands in ONE pull request a month (the `dependencies` group
+# spans all ecosystems), so CI runs once per repo instead of once per ecosystem and per
+# major. Security updates still open their own PRs as soon as an advisory lands.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore(deps)
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: dependencies
