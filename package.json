@@ -1,6 +1,6 @@
 {
   "name": "@l2m/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Legacy to modern: analyze legacy code (COBOL, CICS, JCL, DB2 and more) and generate versioned, traceable BRD, FRD, SRD and RTM documents with Claude Code, GitHub Copilot, Codex or Gemini.",
   "license": "Apache-2.0",
   "author": "Yarlis AI Solutions",
