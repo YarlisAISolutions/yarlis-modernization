@@ -24,6 +24,9 @@ concurrency:
 
 jobs:
   publish:
+    # Only main publishes: the trusted publisher names no environment, so a dispatch from another
+    # branch must not be able to mint a publish token.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30 # a hung publish stops here, not at the six-hour default
     steps:
