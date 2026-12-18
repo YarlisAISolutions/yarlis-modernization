@@ -9,7 +9,7 @@
     {
       "name": "l2m",
       "description": "Analyze legacy code (COBOL, CICS, JCL, BMS, DB2, VSAM, IMS and more) and write versioned, traceable BRD, FRD, SRD, RTM and gap reports, plus the React + Spring Boot + DB2 migration design.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Yarlis AI Solutions"
       },

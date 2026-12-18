@@ -5,7 +5,7 @@ name: release
 #
 # Auth: trusted publishing (OIDC) when the repository variable NPM_TRUSTED_PUBLISHING is 'true' (configure it on
 # npmjs.com for @l2m/cli → this repository → release.yml); otherwise the NPM_TOKEN secret, written by Yarlis Keep.
-# The very first publish needs the token: trusted publishing can only be set up once the package exists.
+# A brand-new package's first publish needs the token: trusted publishing can only be set up once it exists.
 # Without either it skips with a notice. The repository is public, so every publish carries provenance.
 
 on:
@@ -24,6 +24,9 @@ concurrency:
 
 jobs:
   publish:
+    # Only main publishes: the trusted publisher names no environment, so a dispatch from another
+    # branch must not be able to mint a publish token.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30 # a hung publish stops here, not at the six-hour default
     steps:
@@ -39,7 +42,7 @@ jobs:
       - run: npm install -g npm@11.5.1
       - id: check
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ${{ vars.NPM_TRUSTED_PUBLISHING != 'true' && secrets.NPM_TOKEN || '' }}
           TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
         run: |
           name=$(node -p "require('./package.json').name")
