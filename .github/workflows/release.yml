@@ -65,10 +65,17 @@ jobs:
       - name: Publish
         if: steps.check.outputs.publish == 'true'
         env:
-          # Empty under trusted publishing: npm then uses the OIDC token. Check on the first OIDC publish that
-          # setup-node's .npmrc line (_authToken=${NODE_AUTH_TOKEN}) with an empty value doesn't shadow OIDC.
+          # Empty under trusted publishing: npm then uses the OIDC token.
           NODE_AUTH_TOKEN: ${{ vars.NPM_TRUSTED_PUBLISHING != 'true' && secrets.NPM_TOKEN || '' }}
-        run: npm publish --provenance --access public
+          TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
+        run: |
+          if [ "$TRUSTED" = 'true' ]; then
+            # setup-node's .npmrc line (_authToken=${NODE_AUTH_TOKEN}) with an empty value shadows OIDC:
+            # run 50214188542 failed ENEEDAUTH without trying the exchange. Drop it so npm uses OIDC.
+            unset NODE_AUTH_TOKEN
+            npm config delete '//registry.npmjs.org/:_authToken'
+          fi
+          npm publish --provenance --access public
       - name: Tag
         if: steps.check.outputs.publish == 'true'
         run: |
